@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Trendy Web Experience</title>
+  <!-- 트렌디한 영문/한글 웹폰트 적용 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://jsdelivr.net" />
+  <style>
+    :root {
+      --bg-color: #09090b;
+      --card-bg: rgba(24, 24, 27, 0.6);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --accent-1: #6366f1; /* 인디고 */
+      --accent-2: #ec4899; /* 핑크 */
+      --accent-3: #14b8a6; /* 틸 */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 배경 오로라 블러 효과 */
+    .ambient-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.25;
+      z-index: -1;
+      pointer-events: none;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+    .glow-1 { top: -150px; left: -100px; background: var(--accent-1); }
+    .glow-2 { bottom: -150px; right: -100px; background: var(--accent-2); animation-delay: -5s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 60px) scale(1.1); }
+    }
+
+    /* 플로팅 글래스 네비게이션 바 */
+    nav {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      padding: 12px 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff, #a1a1aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn {
+      background: var(--text-primary);
+      color: var(--bg-color);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 150px 24px 80px;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #818cf8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #818cf8;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #818cf8;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #f472b6 50%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* 벤토 그리드 (Bento Grid) 섹션 */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 240px;
+      gap: 20px;
+    }
+
+    .bento-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* 마우스 호버 스포트라이트 효과용 가상 요소 */
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.08),
+        transparent 40%
+      );
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* 카드 크기 변형 */
+    .span-2 { grid-column: span 2; }
+    .row-2 { grid-row: span 2; }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* 인터랙티브 UI 요소 (카드 내부) */
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #2dd4bf, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+    }
+
+    .switch {
+      width: 46px;
+      height: 26px;
+      background: var(--accent-1);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 23px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .switch.off {
+      background: #3f3f46;
+    }
+
+    .switch.off::after {
+      transform: translateX(-20px);
+    }
+
+    /* 스크롤 등장 애니메이션 클래스 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 반응형 디자인 */
+    @media (max-width: 860px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+      .span-2, .row-2 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 배경 오로라 효과 -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- 플로팅 글래스 네비게이션 -->
+  <nav>
+    <div class="logo">NOVA.UI</div>
+    <div class="nav-links">
+      <a href="#features">기능 소개</a>
+      <a href="#showcase">쇼케이스</a>
+      <a href="#pricing">요금제</a>
+    </div>
+    <button class="nav-btn" onclick="alert('시작하기 버튼이 클릭되었습니다!')">시작하기</button>
+  </nav>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="container">
+    <!-- 히어로 섹션 -->
+    <section class="hero reveal">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>2026 디자인 시스템 업데이트</span>
+      </div>
+      <h1>더 빠르고 감각적인<br><span class="gradient-text">차세대 웹 경험</span>을 설계하세요</h1>
+      <p>벤토 그리드 레이아웃과 글래스모피즘, 그리고 마이크로 인터랙션이 결합된 모던 웹 템플릿입니다.</p>
+      <div class="cta-group">
+        <button class="btn-primary">무료로 시작하기</button>
+        <button class="btn-secondary">문서 살펴보기</button>
+      </div>
+    </section>
+
+    <!-- 벤토 그리드 섹션 -->
+    <section class="bento-grid" id="features">
+      <!-- 카드 1: 2칸 차지 -->
+      <div class="bento-card span-2 reveal">
+        <div class="card-icon">⚡</div>
+        <div>
+          <h3 class="card-title">초고속 렌더링 & 마이크로 인터랙션</h3>
+          <p class="card-desc">마우스 움직임에 반응하는 스포트라이트 효과와 부드러운 스크롤 애니메이션으로 사용자에게 몰입감 있는 경험을 제공합니다.</p>
+        </div>
+      </div>
+
+      <!-- 카드 2: 세로 2칸 차지 -->
+      <div class="bento-card row-2 reveal">
+        <div>
+          <div class="card-icon">🎛️</div>
